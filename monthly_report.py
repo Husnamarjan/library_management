@@ -1,6 +1,10 @@
-# Monthly Report Module - Commit 2: Calculation Logic
+# Commit 3: Added input validation and error handling
 
 def calculate_report(income, expenses):
+    if any(i < 0 for i in income) or any(e < 0 for e in expenses):
+        print("Error: Income or expenses cannot be negative.")
+        return
+
     total_income = sum(income)
     total_expenses = sum(expenses)
     savings = total_income - total_expenses
@@ -10,11 +14,20 @@ def calculate_report(income, expenses):
     print(f"Total Expenses : ₹{total_expenses}")
     print(f"Savings        : ₹{savings}")
 
+def get_user_input():
+    try:
+        income = list(map(int, input("Enter income values (comma-separated): ").split(',')))
+        expenses = list(map(int, input("Enter expense values (comma-separated): ").split(',')))
+        return income, expenses
+    except ValueError:
+        print("Error: Please enter only numbers.")
+        return [], []
+
 def display_ui():
     print("===== Monthly Report Generator =====")
-    print("Sample report with predefined values...")
 
 if __name__ == "__main__":
     display_ui()
-    # Sample data
-    calculate_report([5000, 7000, 6000], [2000, 1500, 1200])
+    income, expenses = get_user_input()
+    if income and expenses:
+        calculate_report(income, expenses)
