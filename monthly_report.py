@@ -1,4 +1,8 @@
-# Commit 3: Added input validation and error handling
+# Commit 4: Added code review comments
+
+# REVIEW: Consider storing reports in a file for future reference
+# REVIEW: UI could be improved using a GUI framework like Tkinter
+# REVIEW: Add functionality to handle multiple months
 
 def calculate_report(income, expenses):
     if any(i < 0 for i in income) or any(e < 0 for e in expenses):
